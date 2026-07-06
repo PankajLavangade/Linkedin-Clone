@@ -1,6 +1,5 @@
-import axios from "axios"
-
+import axios from "axios";
 
 export const clientServer = axios.create({
-  baseURL: "http:localhost:6000",
+  baseURL: "http://localhost:6000",
 })
