@@ -22,7 +22,7 @@ export const loginUser = createAsyncThunk(
     return thunkApi.fulfillWithValue(response.data.token)
 
   } catch(error) {
-    return thunkApi.rejectWithValue(error.response.data)
+    return thunkApi.rejectWithValue(error.response?.data || error.message)
   }
  }
 )
@@ -41,7 +41,7 @@ export const registerUser = createAsyncThunk(
       return thunkApi.fulfillWithValue(request.data);
 
     } catch(err) {
-      return thunkApi.rejectWithValue(err.response.data);
+      return thunkApi.rejectWithValue(err.response?.data || err.message);
     }
   }
 )
