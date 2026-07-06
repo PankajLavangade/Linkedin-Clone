@@ -25,7 +25,8 @@ function LoginComponent() {
 
   const handleRegister = () => {
     console.log("Register");
-    dispatch(registerUser({username, password, email, name}))
+    console.log("Dispatching", {username, name, email, password})
+    dispatch(registerUser({username, name, email, password}))
   }
 
   return (
@@ -48,14 +49,9 @@ function LoginComponent() {
             <input onChange={(e) => setPassword(e.target.value)} className={styles.inputField} type="password" placeholder='Password' />
 
             <div onClick={() => {
-              if(isLoginMethod) {
-
-              } else {
                 handleRegister()
-              }
             }} className={styles.buttonWithOutline}>
             <p>{isLoginMethod ? "Sign In" : "Sign Up"}</p>
-
             </div>
 
             </div>

@@ -6,7 +6,7 @@ export const loginUser = createAsyncThunk(
  async(user, thunkApi) => {
   try{
     
-    const response = await clientServer.post("/users/login", {
+    const response = await clientServer.post("/login", {
       email: user.email,
       password: user.password
     });
@@ -22,7 +22,7 @@ export const loginUser = createAsyncThunk(
     return thunkApi.fulfillWithValue(response.data.token)
 
   } catch(error) {
-    return thunkApi.rejectWithValue(error.response.data)
+    return thunkApi.rejectWithValue(error.response?.data || error.message)
   }
  }
 )
@@ -32,16 +32,16 @@ export const registerUser = createAsyncThunk(
   async(user, thunkApi) => {
     try{
 
-      const request = await clientServer.post("/users/register", {
+      const response = await clientServer.post("/register", {
         username: user.username,
         password: user.password,
         email: user.email,
         name: user.name
       })
-      return thunkApi.fulfillWithValue(request.data);
+      return thunkApi.fulfillWithValue(response.data);
 
     } catch(err) {
-      return thunkApi.rejectWithValue(err.response.data);
+      return thunkApi.rejectWithValue(err.response?.data || err.message);
     }
   }
 )
